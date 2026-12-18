@@ -79,6 +79,7 @@
   .dlb b{margin-left:auto;font-size:20px;color:var(--amber)}
   .cnt.bad{color:var(--err);font-weight:700}
   @media(max-width:640px){.g{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dl{padding:14px 16px}.lg{display:none}.ht h1{font-size:17px}form{padding:18px 16px}}
+  input[name=id]::placeholder{text-transform:none}
 </style>
 </head>
 <body>
@@ -135,15 +136,36 @@
 
     <!-- ========== TOÀN VĂN ========== -->
     <form id="full" novalidate>
-      <div class="note" id="noteF">Chỉ nộp toàn văn <b>sau khi nhận được thư chấp nhận tóm tắt</b>. Dùng <b>Mã bài</b> (VD: VG27-012) và <b>email</b> đã dùng khi nộp tóm tắt. Có thể nộp lại bản sửa – hệ thống lưu theo từng lần nộp.</div>
+      <div class="note" id="noteF">Bài toàn văn trình bày <b>theo mẫu bài báo của Hội nghị</b> (tải mẫu ở trên), <b>không quá 8 trang</b>. Nếu đã nộp tóm tắt, hãy ghi <b>Mã bài</b> (VD: VG27-012) và dùng đúng email đã nộp; nếu chưa có Mã bài thì để trống, hệ thống sẽ cấp mới. Có thể nộp lại bản sửa – hệ thống lưu theo từng lần nộp.</div>
+
+      <h3>Mã bài</h3>
       <div class="g">
-        <div><label>Mã bài <i>*</i></label><input name="id" placeholder="VG27-___" required style="text-transform:uppercase"></div>
-        <div><label>Email tác giả liên hệ <i>*</i></label><input name="email" type="email" required></div>
+        <div><label>Mã bài <span>(nếu đã nộp tóm tắt hoặc nộp lại bản sửa)</span></label><input name="id" placeholder="VD: VG27-012 – để trống nếu chưa có" style="text-transform:uppercase"></div>
+      </div>
+
+      <h3>Tác giả liên hệ</h3>
+      <div class="g">
+        <div><label>Họ và tên <i>*</i></label><input name="name" required></div>
+        <div><label>Học hàm / Học vị <span>(VD: PGS.TS., ThS.)</span></label><input name="degree"></div>
+        <div class="full"><label>Đơn vị công tác <i>*</i></label><input name="org" required></div>
+        <div><label>Email <i>*</i></label><input name="email" type="email" required></div>
+        <div><label>Điện thoại <i>*</i></label><input name="phone" type="tel" required></div>
+      </div>
+
+      <h3>Thông tin bài báo</h3>
+      <div class="g">
+        <div class="full"><label>Tên bài báo <i>*</i></label><input name="paperTitle" required></div>
+        <div class="full"><label>Danh sách tác giả <i>*</i> <span>(theo thứ tự, cách nhau bởi dấu phẩy)</span></label><textarea name="authors" required></textarea></div>
+        <div class="full"><label>Chủ đề <i>*</i></label><select name="topic" id="topicF" required><option value="">— Chọn chủ đề —</option></select></div>
+        <div><label>Ngôn ngữ bài báo <i>*</i></label>
+          <div class="radios"><label><input type="radio" name="lang" value="Tiếng Việt" checked> Tiếng Việt</label><label><input type="radio" name="lang" value="Tiếng Anh"> Tiếng Anh</label></div></div>
+        <div><label>Từ khóa <i>*</i> <span>(3–5, cách nhau bởi dấu ;)</span></label><input name="keywords" id="kwF" required><div class="cnt" id="kwcF">0 từ khóa</div></div>
         <div class="full"><label>File bài báo toàn văn <i>*</i> <span>(.doc, .docx hoặc .pdf, tối đa 10 MB)</span></label>
           <div class="drop" data-for="fF"><b>Bấm để chọn file</b> hoặc kéo thả vào đây<small>Bài báo trình bày theo mẫu bài báo toàn văn (tải ở trên), không quá 8 trang</small><div class="fn"></div></div>
           <input type="file" id="fF" accept=".doc,.docx,.pdf" hidden></div>
         <div class="full"><label>Ghi chú gửi Ban Tổ chức <span>(không bắt buộc)</span></label><textarea name="note"></textarea></div>
       </div>
+      <label class="chk"><input type="checkbox" name="agree" required> <span>Tôi xác nhận bài báo chưa được công bố ở nơi khác và các đồng tác giả đã đồng ý nộp bài tới Hội nghị VIETGEO 2027.</span></label>
       <button class="btn" type="submit">GỬI BÀI TOÀN VĂN</button>
       <div class="msg"></div>
     </form>
@@ -169,7 +191,7 @@ function call(fn, arg){
   if (PREVIEW) return new Promise((res,rej)=>setTimeout(()=>{
     if (fn==='getConfig') return res({templates:[{name:'0.Mẫu tóm tắt_ VIETGEO2027.doc',size:39936,url:'#'},{name:'1.Mẫu định dạng bài báo_Vietgeo2027.docx',size:5210620,url:'#'}],topics:['Địa kỹ thuật và Công trình biển','Địa chất thủy văn, tài nguyên nước và môi trường','Công nghệ xây dựng và vật liệu mới','Dầu khí và các nguồn năng lượng mới','Phát triển bền vững Đồng bằng sông Cửu Long'],abstractOpen:true,fullOpen:true,abstractDeadline:'30/05/2027',fullDeadline:'15/08/2027'});
     if (fn==='submitAbstract') return res({id:'VG27-001'});
-    if (fn==='submitFull') return arg.id==='VG27-001' ? res({id:'VG27-001',version:1,title:'(bản xem thử)'}) : rej(new Error('Không tìm thấy Mã bài '+arg.id+'.'));
+    if (fn==='submitFull') return !arg.id ? res({id:'VG27-002',version:1,title:arg.paperTitle,isNew:true}) : arg.id==='VG27-001' ? res({id:'VG27-001',version:2,title:arg.paperTitle}) : rej(new Error('Không tìm thấy Mã bài '+arg.id+'.'));
   },500));
   const action={getConfig:'config',submitAbstract:'abstract',submitFull:'full'}[fn];
   return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,data:arg})})
@@ -181,14 +203,13 @@ function call(fn, arg){
 // tabs
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  document.querySelectorAll('form').forEach(f=>f.classList.toggle('on',f.id===t.dataset.t));
+  document.querySelectorAll('form').forEach(f=>f.classList.toggle('on',f.getAttribute('id')===t.dataset.t));
   document.getElementById('ok').style.display='none';
 });
 
 // config
 call('getConfig').then(c=>{
-  const s=document.getElementById('topic');
-  c.topics.forEach(t=>s.add(new Option(t,t)));
+  ['topic','topicF'].forEach(id=>{const s=document.getElementById(id);c.topics.forEach(t=>s.add(new Option(t,t)));});
   document.getElementById('dlA').textContent='Hạn chót '+c.abstractDeadline;
   document.getElementById('dlF').textContent='Hạn chót '+c.fullDeadline;
   renderTemplates(c.templates||[]);
@@ -211,8 +232,8 @@ function renderTemplates(list){
 function closeForm(f,n,txt){const note=document.getElementById(n);note.classList.add('closed');note.innerHTML='<b>'+txt+'</b> Mọi thắc mắc xin liên hệ vietgeo2027@gmail.com.';document.querySelector('#'+f+' .btn').disabled=true;}
 
 // keyword counter
-const kw=document.getElementById('kw'),kwc=document.getElementById('kwc');
-kw.oninput=()=>{const n=kw.value.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length;kwc.textContent=n+' từ khóa';kwc.classList.toggle('bad',n>0&&(n<3||n>5));};
+[['kw','kwc'],['kwF','kwcF']].forEach(([a,b])=>{const kw=document.getElementById(a),kwc=document.getElementById(b);
+  kw.oninput=()=>{const n=kw.value.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length;kwc.textContent=n+' từ khóa';kwc.classList.toggle('bad',n>0&&(n<3||n>5));};});
 
 // file pickers
 document.querySelectorAll('.drop').forEach(d=>{
@@ -248,25 +269,27 @@ async function send(form,fileId,fn,check,done){
   finally{ btn.disabled=false;btn.textContent=txt; }
 }
 const isEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function checkPaper(d){
+  for(const [k,l] of [['name','Họ và tên'],['org','Đơn vị công tác'],['email','Email'],['phone','Điện thoại'],['paperTitle','Tên bài báo'],['authors','Danh sách tác giả'],['topic','Chủ đề'],['keywords','Từ khóa']]) if(!d[k]) return 'Vui lòng nhập: '+l+'.';
+  if(!isEmail(d.email)) return 'Email không hợp lệ.';
+  const n=d.keywords.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length; if(n<3||n>5) return 'Cần từ 3 đến 5 từ khóa.';
+  if(!d.agree) return 'Vui lòng đánh dấu ô xác nhận.';
+}
 
 document.getElementById('abs').onsubmit=e=>{e.preventDefault();const f=e.target;
-  send(f,'fA','submitAbstract',d=>{
-    for(const [k,l] of [['name','Họ và tên'],['org','Đơn vị công tác'],['email','Email'],['phone','Điện thoại'],['paperTitle','Tên bài báo'],['authors','Danh sách tác giả'],['topic','Chủ đề'],['keywords','Từ khóa']]) if(!d[k]) return 'Vui lòng nhập: '+l+'.';
-    if(!isEmail(d.email)) return 'Email không hợp lệ.';
-    const n=d.keywords.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length; if(n<3||n>5) return 'Cần từ 3 đến 5 từ khóa.';
-    if(!d.agree) return 'Vui lòng đánh dấu ô xác nhận.';
-  },(r,d)=>showOk('Đã nhận tóm tắt!',r.id,'Email xác nhận đã được gửi tới <b>'+d.email+'</b>. Vui lòng <b>lưu lại Mã bài</b> để nộp bài toàn văn sau khi được chấp nhận tóm tắt.',f));
+  send(f,'fA','submitAbstract',checkPaper,(r,d)=>showOk('Đã nhận tóm tắt!',r.id,'Email xác nhận đã được gửi tới <b>'+esc(d.email)+'</b>. Vui lòng <b>lưu lại Mã bài</b> và ghi vào ô Mã bài khi nộp bài toàn văn.',f));
 };
 document.getElementById('full').onsubmit=e=>{e.preventDefault();const f=e.target;
   send(f,'fF','submitFull',d=>{
-    if(!d.id) return 'Vui lòng nhập Mã bài.'; if(!isEmail(d.email)) return 'Email không hợp lệ.';
-    d.id=d.id.toUpperCase();
-  },(r,d)=>showOk('Đã nhận bài toàn văn!',r.id,'Lần nộp thứ <b>'+r.version+'</b> · '+(r.title||'')+'<br>Email xác nhận đã được gửi tới <b>'+d.email+'</b>.',f));
+    if(d.id&&!/^VG27-\d{3,}$/i.test(d.id)) return 'Mã bài không đúng dạng (VD: VG27-012). Để trống nếu chưa có Mã bài.';
+    d.id=(d.id||'').toUpperCase(); return checkPaper(d);
+  },(r,d)=>showOk('Đã nhận bài toàn văn!',r.id,'Lần nộp thứ <b>'+r.version+'</b> · '+esc(r.title||'')+'<br>Email xác nhận đã được gửi tới <b>'+esc(d.email)+'</b>.'+(r.isNew?'<br>Đây là <b>Mã bài</b> của Quý tác giả – vui lòng lưu lại để nộp bản sửa (nếu có).':''),f));
 };
 function showOk(t,id,p,form){
   form.classList.remove('on');document.getElementById('okT').textContent=t;document.getElementById('okId').textContent=id;
   document.getElementById('okP').innerHTML=p;document.getElementById('ok').style.display='block';
-  form.reset();form.querySelectorAll('.fn').forEach(x=>x.textContent='');files.fA=files.fF=null;kwc.textContent='0 từ khóa';
+  form.reset();form.querySelectorAll('.fn').forEach(x=>x.textContent='');files.fA=files.fF=null;form.querySelectorAll('.cnt').forEach(x=>{x.textContent='0 từ khóa';x.classList.remove('bad');});
   window.scrollTo({top:0,behavior:'smooth'});
   document.getElementById('again').onclick=()=>{document.getElementById('ok').style.display='none';form.classList.add('on');};
 }
