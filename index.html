@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nộp bài – VIETGEO 2027</title>
+<meta name="description" content="Cổng nộp tóm tắt và bài báo toàn văn – Hội nghị khoa học toàn quốc VIETGEO 2027: Địa kỹ thuật, Năng lượng và Môi trường phục vụ phát triển bền vững.">
+<meta property="og:title" content="Nộp bài – VIETGEO 2027">
+<meta property="og:description" content="Cổng nộp tóm tắt và bài báo toàn văn – Hội nghị khoa học toàn quốc VIETGEO 2027, 29–30/10/2027.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0a2a47;--navy2:#0d3b63;--teal:#0f7180;--green:#23964a;--amber:#f4a91c;--ink:#1d2b38;--muted:#5b6b7a;--line:#d6e0e7;--soft:#f3f7f9;--err:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;color:var(--ink);background:#e9eff3;line-height:1.5}
+  header{background:linear-gradient(115deg,var(--navy),var(--navy2) 45%,var(--teal));color:#fff;padding:22px 16px 34px;position:relative;overflow:hidden}
+  header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(var(--amber) 0 40%,var(--green) 40% 75%,#e9eff3 75%)}
+  .hd{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:16px}
+  .lg{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .lg img{width:52px;height:52px;object-fit:contain}
+  .ht{flex:1;text-align:center}
+  .ht .k{font-size:12px;letter-spacing:.25em;color:#bfe6ec;font-weight:600}
+  .ht h1{font-size:20px;font-weight:800;line-height:1.25;margin:2px 0}
+  .ht .b{font-size:24px;font-weight:800;letter-spacing:.12em;color:var(--amber)}
+  .ht .s{font-size:13px;color:#d8eef2}
+  main{max-width:860px;margin:-6px auto 40px;padding:0 14px}
+  .card{background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(10,42,71,.08);overflow:hidden}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-bottom:1px solid var(--line)}
+  .tab{border:0;background:none;padding:16px 10px;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  .tab small{display:block;font-weight:500;font-size:12px}
+  .tab.on{color:var(--navy);background:#fff;border-bottom-color:var(--amber)}
+  form{padding:22px 24px 26px;display:none}
+  form.on{display:block}
+  .note{background:#fff8e6;border:1px solid #f6d48a;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:18px}
+  .note b{color:var(--navy)}
+  .closed{background:#fdecea;border-color:#f3b8b0}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3:first-of-type{margin-top:0}
+  .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .g .full{grid-column:1/-1}
+  label{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:4px}
+  label i{color:var(--err);font-style:normal}
+  label span{font-weight:400;color:var(--muted);font-size:12.5px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,113,128,.12)}
+  .radios{display:flex;gap:18px;padding-top:6px}
+  .radios label{font-weight:500;display:flex;align-items:center;gap:6px;color:var(--ink)}
+  .radios input{width:auto}
+  .drop{border:2px dashed #b9cbd6;border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:var(--soft);transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--teal);background:#e8f4f5}
+  .drop b{color:var(--teal)}
+  .drop .fn{margin-top:6px;font-weight:700;color:var(--green);word-break:break-all}
+  .drop small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:16px}
+  .chk input{width:auto;margin-top:4px}
+  .btn{margin-top:18px;width:100%;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--navy);background:var(--amber);cursor:pointer}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;display:none}
+  .msg.err{display:block;background:#fdecea;color:var(--err)}
+  .ok{padding:34px 26px;text-align:center;display:none}
+  .ok .ic{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;line-height:64px;margin:0 auto 12px}
+  .ok h2{color:var(--navy);font-size:21px}
+  .ok .id{display:inline-block;margin:14px 0;font-size:30px;font-weight:800;letter-spacing:.06em;color:var(--teal);background:var(--soft);border:2px dashed var(--teal);border-radius:12px;padding:6px 22px}
+  .ok p{font-size:14.5px;color:var(--muted);max-width:520px;margin:0 auto 8px}
+  .ok button{margin-top:10px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-weight:700;border-radius:9px;padding:9px 18px;cursor:pointer}
+  footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 14px 30px}
+  .cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+  .dl{padding:16px 24px 18px;background:linear-gradient(90deg,#fff8e6,#fffdf7);border-bottom:1px solid var(--line);display:none}
+  .dl h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin-bottom:10px}
+  .dl h4 span{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .dlg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dlb{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #f3d38c;border-radius:10px;background:#fff;text-decoration:none;color:var(--navy);font-weight:700;font-size:14px;line-height:1.3;transition:.15s}
+  .dlb:hover{border-color:var(--amber);box-shadow:0 4px 14px rgba(244,169,28,.25)}
+  .dlb i{flex:none;width:38px;height:44px;border-radius:6px;background:#2b579a;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;position:relative}
+  .dlb i:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent #fff transparent transparent}
+  .dlb small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .dlb b{margin-left:auto;font-size:20px;color:var(--amber)}
+  .cnt.bad{color:var(--err);font-weight:700}
+  @media(max-width:640px){.g{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dl{padding:14px 16px}.lg{display:none}.ht h1{font-size:17px}form{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="lg"><img src="data:image/jpeg;base64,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" alt="PVU"></div>
+    <div class="ht">
+      <div class="k">CỔNG NỘP BÀI · HỘI NGHỊ KHOA HỌC TOÀN QUỐC</div>
+      <h1>Địa kỹ thuật, Năng lượng và Môi trường<br>phục vụ phát triển bền vững</h1>
+      <div class="b">VIETGEO 2027</div>
+      <div class="s">29–30/10/2027 · Trường Đại học Dầu khí Việt Nam</div>
+    </div>
+    <div class="lg"><img src="data:image/jpeg;base64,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" alt="VAEGE"></div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="dl" id="dl"><h4>⬇ Tải file mẫu <span>– tóm tắt và bài báo toàn văn phải trình bày theo mẫu</span></h4><div class="dlg" id="dlg"></div></div>
+    <div class="tabs">
+      <button class="tab on" data-t="abs">① Nộp tóm tắt<small id="dlA">Hạn chót 30/05/2027</small></button>
+      <button class="tab" data-t="full">② Nộp bài toàn văn<small id="dlF">Hạn chót 15/08/2027</small></button>
+    </div>
+
+    <!-- ========== TÓM TẮT ========== -->
+    <form id="abs" class="on" novalidate>
+      <div class="note" id="noteA">Tóm tắt soạn <b>theo mẫu của Hội nghị</b> (tải mẫu ở trên): tên bài, tác giả, đơn vị, nội dung tóm tắt (<b>không quá 250 từ</b>) và <b>3–5 từ khóa</b>. Sau khi nộp, hệ thống cấp <b>Mã bài</b> và gửi email xác nhận cho tác giả liên hệ.</div>
+
+      <h3>Tác giả liên hệ</h3>
+      <div class="g">
+        <div><label>Họ và tên <i>*</i></label><input name="name" required></div>
+        <div><label>Học hàm / Học vị <span>(VD: PGS.TS., ThS.)</span></label><input name="degree"></div>
+        <div class="full"><label>Đơn vị công tác <i>*</i></label><input name="org" required></div>
+        <div><label>Email <i>*</i></label><input name="email" type="email" required></div>
+        <div><label>Điện thoại <i>*</i></label><input name="phone" type="tel" required></div>
+      </div>
+
+      <h3>Thông tin bài báo</h3>
+      <div class="g">
+        <div class="full"><label>Tên bài báo <i>*</i></label><input name="paperTitle" required></div>
+        <div class="full"><label>Danh sách tác giả <i>*</i> <span>(theo thứ tự, cách nhau bởi dấu phẩy)</span></label><textarea name="authors" required></textarea></div>
+        <div class="full"><label>Chủ đề <i>*</i></label><select name="topic" id="topic" required><option value="">— Chọn chủ đề —</option></select></div>
+        <div><label>Ngôn ngữ bài báo <i>*</i></label>
+          <div class="radios"><label><input type="radio" name="lang" value="Tiếng Việt" checked> Tiếng Việt</label><label><input type="radio" name="lang" value="Tiếng Anh"> Tiếng Anh</label></div></div>
+        <div><label>Từ khóa <i>*</i> <span>(3–5, cách nhau bởi dấu ;)</span></label><input name="keywords" id="kw" required><div class="cnt" id="kwc">0 từ khóa</div></div>
+        <div class="full"><label>File tóm tắt <i>*</i> <span>(.doc, .docx hoặc .pdf, tối đa 10 MB)</span></label>
+          <div class="drop" data-for="fA"><b>Bấm để chọn file</b> hoặc kéo thả vào đây<small>Đặt đúng mẫu tóm tắt của Hội nghị</small><div class="fn"></div></div>
+          <input type="file" id="fA" accept=".doc,.docx,.pdf" hidden></div>
+      </div>
+      <label class="chk"><input type="checkbox" name="agree" required> <span>Tôi xác nhận bài báo chưa được công bố ở nơi khác và các đồng tác giả đã đồng ý nộp bài tới Hội nghị VIETGEO 2027.</span></label>
+      <button class="btn" type="submit">GỬI TÓM TẮT</button>
+      <div class="msg"></div>
+    </form>
+
+    <!-- ========== TOÀN VĂN ========== -->
+    <form id="full" novalidate>
+      <div class="note" id="noteF">Chỉ nộp toàn văn <b>sau khi nhận được thư chấp nhận tóm tắt</b>. Dùng <b>Mã bài</b> (VD: VG27-012) và <b>email</b> đã dùng khi nộp tóm tắt. Có thể nộp lại bản sửa – hệ thống lưu theo từng lần nộp.</div>
+      <div class="g">
+        <div><label>Mã bài <i>*</i></label><input name="id" placeholder="VG27-___" required style="text-transform:uppercase"></div>
+        <div><label>Email tác giả liên hệ <i>*</i></label><input name="email" type="email" required></div>
+        <div class="full"><label>File bài báo toàn văn <i>*</i> <span>(.doc, .docx hoặc .pdf, tối đa 10 MB)</span></label>
+          <div class="drop" data-for="fF"><b>Bấm để chọn file</b> hoặc kéo thả vào đây<small>Bài báo trình bày theo mẫu bài báo toàn văn (tải ở trên), không quá 8 trang</small><div class="fn"></div></div>
+          <input type="file" id="fF" accept=".doc,.docx,.pdf" hidden></div>
+        <div class="full"><label>Ghi chú gửi Ban Tổ chức <span>(không bắt buộc)</span></label><textarea name="note"></textarea></div>
+      </div>
+      <button class="btn" type="submit">GỬI BÀI TOÀN VĂN</button>
+      <div class="msg"></div>
+    </form>
+
+    <div class="ok" id="ok">
+      <div class="ic">✓</div>
+      <h2 id="okT">Đã nhận tóm tắt!</h2>
+      <div class="id" id="okId"></div>
+      <p id="okP"></p>
+      <button type="button" id="again">Nộp bài khác</button>
+    </div>
+  </div>
+</main>
+<footer>Hỗ trợ: <b>vietgeo2027@gmail.com</b> · TS. Trương Thanh Tuấn 058 332 3333 · PGS.TS. Nguyễn Thành Dương 097 495 2352</footer>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxIlS9wUPEqvfgTqmSNSj0kw7Yrz_o1i8VhOTyGYAV7pX3NmujtsxsxFqRLig1ETS5r2Q/exec';
+const PREVIEW = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !/[?&]live=1/.test(location.search);
+const MAX_MB = 10, EXT = ['doc','docx','pdf'];
+const files = {fA:null, fF:null};
+
+function call(fn, arg){
+  if (PREVIEW) return new Promise((res,rej)=>setTimeout(()=>{
+    if (fn==='getConfig') return res({templates:[{name:'0.Mẫu tóm tắt_ VIETGEO2027.doc',size:39936,url:'#'},{name:'1.Mẫu định dạng bài báo_Vietgeo2027.docx',size:5210620,url:'#'}],topics:['Địa kỹ thuật và Công trình biển','Địa chất thủy văn, tài nguyên nước và môi trường','Công nghệ xây dựng và vật liệu mới','Dầu khí và các nguồn năng lượng mới','Phát triển bền vững Đồng bằng sông Cửu Long'],abstractOpen:true,fullOpen:true,abstractDeadline:'30/05/2027',fullDeadline:'15/08/2027'});
+    if (fn==='submitAbstract') return res({id:'VG27-001'});
+    if (fn==='submitFull') return arg.id==='VG27-001' ? res({id:'VG27-001',version:1,title:'(bản xem thử)'}) : rej(new Error('Không tìm thấy Mã bài '+arg.id+'.'));
+  },500));
+  const action={getConfig:'config',submitAbstract:'abstract',submitFull:'full'}[fn];
+  return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,data:arg})})
+    .catch(()=>{throw new Error('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');})
+    .then(r=>r.json())
+    .then(j=>{if(!j.ok)throw new Error(j.error||'Lỗi không xác định.');return j.data;});
+}
+
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('form').forEach(f=>f.classList.toggle('on',f.id===t.dataset.t));
+  document.getElementById('ok').style.display='none';
+});
+
+// config
+call('getConfig').then(c=>{
+  const s=document.getElementById('topic');
+  c.topics.forEach(t=>s.add(new Option(t,t)));
+  document.getElementById('dlA').textContent='Hạn chót '+c.abstractDeadline;
+  document.getElementById('dlF').textContent='Hạn chót '+c.fullDeadline;
+  renderTemplates(c.templates||[]);
+}).catch(e=>{document.getElementById('noteA').insertAdjacentHTML('afterbegin','<b style="color:#c0392b">Không tải được dữ liệu từ máy chủ ('+e.message+'). Vui lòng tải lại trang.</b><br>');});
+function renderTemplates(list){
+  if(!list.length) return;
+  const g=document.getElementById('dlg');
+  list.forEach(t=>{
+    const ext=t.name.split('.').pop().toLowerCase();
+    const label=t.name.replace(/\.[^.]+$/,'').replace(/^\d+\.\s*/,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+    const a=document.createElement('a');a.className='dlb';a.href=t.url;a.target='_blank';a.rel='noopener';
+    const i=document.createElement('i');i.textContent=ext.toUpperCase();
+    const s=document.createElement('span');s.textContent=label;
+    const sm=document.createElement('small');sm.textContent='Tải về · '+(t.size>1048576?(t.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(t.size/1024))+' KB');
+    s.appendChild(sm);const b=document.createElement('b');b.textContent='↓';
+    a.append(i,s,b);g.appendChild(a);
+  });
+  document.getElementById('dl').style.display='block';
+}
+function closeForm(f,n,txt){const note=document.getElementById(n);note.classList.add('closed');note.innerHTML='<b>'+txt+'</b> Mọi thắc mắc xin liên hệ vietgeo2027@gmail.com.';document.querySelector('#'+f+' .btn').disabled=true;}
+
+// keyword counter
+const kw=document.getElementById('kw'),kwc=document.getElementById('kwc');
+kw.oninput=()=>{const n=kw.value.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length;kwc.textContent=n+' từ khóa';kwc.classList.toggle('bad',n>0&&(n<3||n>5));};
+
+// file pickers
+document.querySelectorAll('.drop').forEach(d=>{
+  const inp=document.getElementById(d.dataset.for);
+  d.onclick=()=>inp.click();
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over')};
+  d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('over');pick(inp.id,d,e.dataTransfer.files[0]);};
+  inp.onchange=()=>pick(inp.id,d,inp.files[0]);
+});
+function pick(id,d,f){
+  const fn=d.querySelector('.fn');files[id]=null;fn.textContent='';
+  if(!f)return;
+  const ext=f.name.split('.').pop().toLowerCase();
+  if(!EXT.includes(ext)){fn.style.color='var(--err)';fn.textContent='Chỉ nhận .doc, .docx, .pdf';return;}
+  if(f.size>MAX_MB*1048576){fn.style.color='var(--err)';fn.textContent='File lớn hơn '+MAX_MB+' MB';return;}
+  files[id]=f;fn.style.color='';fn.textContent='📎 '+f.name+' ('+(f.size/1048576).toFixed(2)+' MB)';
+}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(f);});}
+
+function err(form,m){const b=form.querySelector('.msg');b.className='msg err';b.textContent=m;}
+function data(form){const o={};new FormData(form).forEach((v,k)=>o[k]=typeof v==='string'?v.trim():v);return o;}
+
+async function send(form,fileId,fn,check,done){
+  const m=form.querySelector('.msg');m.className='msg';
+  const d=data(form);
+  const e=check(d); if(e) return err(form,e);
+  if(!files[fileId]) return err(form,'Vui lòng chọn file.');
+  const btn=form.querySelector('.btn'),txt=btn.textContent;
+  btn.disabled=true;btn.textContent='ĐANG GỬI… vui lòng không đóng trang';
+  try{ d.file=await readFile(files[fileId]); const r=await call(fn,d); done(r,d); }
+  catch(x){ err(form,(x&&x.message)||String(x)); }
+  finally{ btn.disabled=false;btn.textContent=txt; }
+}
+const isEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+document.getElementById('abs').onsubmit=e=>{e.preventDefault();const f=e.target;
+  send(f,'fA','submitAbstract',d=>{
+    for(const [k,l] of [['name','Họ và tên'],['org','Đơn vị công tác'],['email','Email'],['phone','Điện thoại'],['paperTitle','Tên bài báo'],['authors','Danh sách tác giả'],['topic','Chủ đề'],['keywords','Từ khóa']]) if(!d[k]) return 'Vui lòng nhập: '+l+'.';
+    if(!isEmail(d.email)) return 'Email không hợp lệ.';
+    const n=d.keywords.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length; if(n<3||n>5) return 'Cần từ 3 đến 5 từ khóa.';
+    if(!d.agree) return 'Vui lòng đánh dấu ô xác nhận.';
+  },(r,d)=>showOk('Đã nhận tóm tắt!',r.id,'Email xác nhận đã được gửi tới <b>'+d.email+'</b>. Vui lòng <b>lưu lại Mã bài</b> để nộp bài toàn văn sau khi được chấp nhận tóm tắt.',f));
+};
+document.getElementById('full').onsubmit=e=>{e.preventDefault();const f=e.target;
+  send(f,'fF','submitFull',d=>{
+    if(!d.id) return 'Vui lòng nhập Mã bài.'; if(!isEmail(d.email)) return 'Email không hợp lệ.';
+    d.id=d.id.toUpperCase();
+  },(r,d)=>showOk('Đã nhận bài toàn văn!',r.id,'Lần nộp thứ <b>'+r.version+'</b> · '+(r.title||'')+'<br>Email xác nhận đã được gửi tới <b>'+d.email+'</b>.',f));
+};
+function showOk(t,id,p,form){
+  form.classList.remove('on');document.getElementById('okT').textContent=t;document.getElementById('okId').textContent=id;
+  document.getElementById('okP').innerHTML=p;document.getElementById('ok').style.display='block';
+  form.reset();form.querySelectorAll('.fn').forEach(x=>x.textContent='');files.fA=files.fF=null;kwc.textContent='0 từ khóa';
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('again').onclick=()=>{document.getElementById('ok').style.display='none';form.classList.add('on');};
+}
+</script>
+</body>
+</html>
